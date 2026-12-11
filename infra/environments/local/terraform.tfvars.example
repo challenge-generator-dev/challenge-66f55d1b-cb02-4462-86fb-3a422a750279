@@ -1,0 +1,43 @@
+# Plantilla de valores para el entorno local.
+#
+# Copia este archivo como terraform.tfvars antes de ejecutar Terraform.
+# El archivo terraform.tfvars real queda fuera del control de versiones para
+# evitar que cada desarrollador comparta credenciales, rutas o preferencias
+# personales. Este ejemplo no contiene secretos: DynamoDB Local acepta
+# credenciales ficticias y la aplicacion nunca debe usar claves reales aqui.
+
+# Region que utiliza el SDK para firmar las peticiones contra el emulador.
+aws_region = "us-east-1"
+
+# Nombre logico del servicio. Se recomienda incluir el sufijo local para
+# distinguir los recursos de desarrollo de los ambientes compartidos.
+service_name = "orders-api-local"
+
+# Imagen de la API que se ejecuta en la maquina del desarrollador. Debe
+# construirse previamente con el mismo artefacto que se publica en los
+# ambientes remotos para conservar la paridad de comportamiento.
+container_image = "orders-api:local"
+
+# Puerto HTTP expuesto en localhost para invocar las rutas CRUD de ordenes.
+service_port = 8080
+
+# Una sola instancia es suficiente para desarrollo y reduce el consumo de
+# recursos. Los ambientes remotos definen su propia capacidad.
+desired_count = 1
+
+# Nombre fisico de la tabla en DynamoDB Local. Debe coincidir con el valor
+# que recibe la aplicacion mediante la variable DYNAMODB_TABLE_NAME.
+dynamodb_table_name = "orders-local"
+
+# Etiquetas comunes para identificar el origen de los recursos y facilitar la
+# limpieza del entorno. No agregue aqui tokens, claves ni datos personales.
+tags = {
+  Project     = "orders-api"
+  Environment = "local"
+  ManagedBy   = "terraform"
+  Owner       = "developer"
+}
+
+# Las credenciales de AWS, cuando sean necesarias, se configuran fuera de este
+# archivo mediante el perfil del AWS CLI o variables de entorno del proceso.
+# Nunca escriba access keys, secret keys ni session tokens en terraform.tfvars.
